@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f3ef" />
+    <title>Nærhet - din beredskap</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <button class="brand" aria-label="Gå til oversikt">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M20 4 33 12v16l-13 8-13-8V12Z"/><path d="M20 11v18M11 20h18"/></svg>
+        </span>
+        <span>Nærhet</span>
+      </button>
+
+      <nav class="nav" aria-label="Hovedmeny">
+        <button class="nav-item active" data-page="home">
+          <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10M9.5 20v-6h5v6"/></svg>
+          <span>Oversikt</span>
+        </button>
+        <button class="nav-item" data-page="map">
+          <svg viewBox="0 0 24 24"><path d="m3 6 5-2 8 3 5-2v13l-5 2-8-3-5 2Z"/><path d="M8 4v13M16 7v13"/></svg>
+          <span>Samfunnet</span>
+        </button>
+        <button class="nav-item" data-page="prep">
+          <svg viewBox="0 0 24 24"><path d="M5 8h14v12H5zM8 8V5h8v3"/><path d="M12 11v6M9 14h6"/></svg>
+          <span>Beredskap</span>
+        </button>
+        <button class="nav-item" data-page="alerts">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+          <span>Varsler</span>
+        </button>
+      </nav>
+
+      <button class="profile">
+        <span class="avatar">OL</span>
+        <span class="profile-copy"><strong>Ola L.</strong><small>Hjemme</small></span>
+        <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+      </button>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Hverdag og krise</p>
+          <h1 id="page-title">God morgen, Ola</h1>
+        </div>
+        <div class="header-actions">
+          <button class="icon-button" id="notification-btn" aria-label="Varsler">
+            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+            <span class="notice-dot"></span>
+          </button>
+          <button class="sos-button" id="sos-btn"><span>!</span> SITUASJON</button>
+        </div>
+      </header>
+
+      <section class="page active" id="home-page">
+        <div class="dashboard-grid">
+          <article class="status-card">
+            <div class="status-top">
+              <div>
+                <p class="card-kicker">Nåværende beredskapsnivå</p>
+                <h2>Alt er normalt</h2>
+              </div>
+              <span class="status-pill"><i></i> Normal</span>
+            </div>
+            <div class="status-bottom">
+              <div class="status-map">
+                <div class="pulse-ring"></div>
+                <svg viewBox="0 0 120 154" aria-label="Kartmarkør i Norge">
+                  <path d="M61 2c-9 9-18 20-25 34-8 16-5 28-11 41-5 12-14 18-16 30-2 11 8 21 19 23 10 2 17 8 24 20 8-11 12-19 23-25 12-7 21-16 18-29-3-12-12-17-11-30 1-12 11-21 8-35-3-13-16-22-29-29Z"/>
+                  <circle cx="65" cy="78" r="7"/>
+                </svg>
+              </div>
+              <div class="status-copy">
+                <p>Ingen varsler i ditt område</p>
+                <small>Sist kontrollert nå</small>
+              </div>
+              <button class="round-arrow" aria-label="Se status">→</button>
+            </div>
+          </article>
+
+          <article class="weather-card">
+            <div class="card-heading">
+              <div>
+                <p class="card-kicker">Vær og strømsituasjon</p>
+                <h3>Vestland</h3>
+              </div>
+              <button class="more-button" aria-label="Mer">···</button>
+            </div>
+            <div class="weather-main">
+              <div class="weather-icon">
+                <svg viewBox="0 0 64 64"><path d="M20 43h28a9 9 0 0 0 0-18 14 14 0 0 0-27-3 10 10 0 0 0-1 20Z"/><path d="m28 49-4 7M41 49l-4 7"/></svg>
+              </div>
+              <div><strong>8°</strong><span>Lettregn</span></div>
+            </div>
+            <div class="power-row">
+              <span class="power-icon">
+                <svg viewBox="0 0 24 24"><path d="m13 2-7 12h6l-1 8 7-12h-6Z"/></svg>
+              </span>
+              <div><strong>Strøm</strong><small>Leveransen er stabil</small></div>
+              <span class="good">Ingen avvik</span>
+            </div>
+          </article>
+
+          <article class="quick-card">
+            <div class="card-heading">
+              <div>
+                <p class="card-kicker">Hurtigtilgang</p>
+                <h3>Hva trenger du nå?</h3>
+              </div>
+            </div>
+            <div class="quick-grid">
+              <button class="quick-action" id="family-action">
+                <span class="quick-icon coral">
+                  <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20c.5-4 3-6 6-6s5.5 2 6 6M15 14c3 0 5 1.5 5.5 4"/></svg>
+                </span>
+                <span><strong>Familien</strong><small>Se hvem som er trygge</small></span>
+                <b>→</b>
+              </button>
+              <button class="quick-action" id="kit-action">
+                <span class="quick-icon green">
+                  <svg viewBox="0 0 24 24"><path d="M5 8h14v12H5zM8 8V5h8v3"/><path d="M12 11v6M9 14h6"/></svg>
+                </span>
+                <span><strong>Husbehov</strong><small>Kontroller beredskapslager</small></span>
+                <b>→</b>
+              </button>
+              <button class="quick-action" id="radio-action">
+                <span class="quick-icon blue">
+                  <svg viewBox="0 0 24 24"><path d="M4 9h16v10H4zM8 9l8-4"/><circle cx="9" cy="14" r="2"/><path d="M14 12h3M14 16h3"/></svg>
+                </span>
+                <span><strong>VHF og GSM</strong><small>Kommunikasjon og dekning</small></span>
+                <b>→</b>
+              </button>
+            </div>
+          </article>
+
+          <article class="readiness-card">
+            <div class="card-heading">
+              <div>
+                <p class="card-kicker">Din beredskap</p>
+                <h3>Hvor godt forberedt er du?</h3>
+              </div>
+              <span class="readiness-score">72%</span>
+            </div>
+            <div class="progress-track"><span></span></div>
+            <button class="text-link" id="continue-prep">Fortsett forberedelsene →</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="map-page">
+        <div class="map-layout">
+          <article class="map-panel">
+            <div class="map-toolbar">
+              <div class="segmented">
+                <button class="active">Alle</button><button>Varsler</button><button>Hjelpesentraler</button>
+              </div>
+              <button class="locate-button" id="locate-button">Bruk posisjon</button>
+            </div>
+            <div class="norway-map" id="norway-map">
+              <svg id="map-svg" viewBox="0 0 300 520" aria-label="Kart over Norge">
+                <g id="map-land"></g>
+              </svg>
+              <div class="map-marker oslo" data-label="Oslo"><span></span><b>Oslo</b></div>
+              <div class="map-marker bergen" data-label="Bergen"><span></span><b>Bergen</b></div>
+              <div class="map-marker trondheim" data-label="Trondheim"><span></span><b>Trondheim</b></div>
+            </div>
+          </article>
+          <aside class="area-panel">
+            <p class="card-kicker">Ditt område</p>
+            <h2>Vestland</h2>
+            <div class="area-status"><i></i><span>Ingen aktive varsler</span></div>
+            <div class="area-divider"></div>
+            <h3>Nærmeste ressurser</h3>
+            <div class="resource-list">
+              <button><span class="resource-icon">+</span><span><strong>Legevakt Bergen</strong><small>8,2 km · Åpent nå</small></span><b>→</b></button>
+              <button><span class="resource-icon">S</span><span><strong>Sintef energi</strong><small>24,6 km · Strømdrift</small></span><b>→</b></button>
+              <button><span class="resource-icon">R</span><span><strong>Røde Kors</strong><small>11,3 km · Bemannet</small></span><b>→</b></button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="prep-page">
+        <div class="prep-layout">
+          <article class="kit-card">
+            <div class="card-heading">
+              <div><p class="card-kicker">Husbehov</p><h2>Beredskapslager</h2></div>
+              <span class="kit-count" id="kit-count">3 av 6</span>
+            </div>
+            <div class="checklist" id="checklist"></div>
+          </article>
+          <article class="plan-card">
+            <p class="card-kicker">Nødfamilieplan</p>
+            <h2>Kontaktinformasjon</h2>
+            <div class="family-list">
+              <div><span class="avatar green-avatar">OL</span><span><strong>Ola</strong><small>Deg · Hjemme</small></span><em>Trygg</em></div>
+              <div><span class="avatar pink-avatar">LS</span><span><strong>Lina</strong><small>Arbeid · 4,1 km</small></span><em>Trygg</em></div>
+              <div><span class="avatar blue-avatar">EB</span><span><strong>Emil</strong><small>Skole · 1,8 km</small></span><em>Trygg</em></div>
+            </div>
+            <button class="outline-button" id="share-location">Del min posisjon</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="alerts-page">
+        <div class="alerts-layout">
+          <article class="alerts-card">
+            <div class="card-heading"><div><p class="card-kicker">Siste melding</p><h2>Ingen aktive varsler</h2></div><span class="status-pill"><i></i> Oppdatert nå</span></div>
+            <div class="empty-alert">
+              <div class="empty-icon">
+                <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+              </div>
+              <h3>Alt ser normalt ut</h3>
+              <p>Vi varsler deg hvis myndighetene sender meldinger til ditt område.</p>
+            </div>
+          </article>
+          <article class="contacts-card">
+            <p class="card-kicker">Viktige numre</p>
+            <h2>Kontakter</h2>
+            <button class="contact-row" data-call="113"><span class="contact-icon red">113</span><span><strong>Ambulanse</strong><small>Akutt medisinsk hjelp</small></span><b>Ring</b></button>
+            <button class="contact-row" data-call="110"><span class="contact-icon orange">110</span><span><strong>Brann</strong><small>Brann og redning</small></span><b>Ring</b></button>
+            <button class="contact-row" data-call="112"><span class="contact-icon blue">112</span><span><strong>Politiet</strong><small>Umiddelbar livsfare</small></span><b>Ring</b></button>
+          </article>
+          <article class="comms-card">
+            <div class="card-heading">
+              <div><p class="card-kicker">Kommunikasjon</p><h2>VHF og GSM</h2></div>
+              <span class="status-pill">Veiledning</span>
+            </div>
+            <div class="comms-status">
+              <div class="signal-card">
+                <span class="comms-icon">
+                  <svg viewBox="0 0 24 24"><path d="M4 20h16M7 16h10M10 12h4M12 8v4"/></svg>
+                </span>
+                <span><strong>Mobilnett</strong><small>Sjekk dekning hos operatøren</small></span>
+                <span class="comms-tag">GSM / 4G / 5G</span>
+              </div>
+              <div class="signal-card">
+                <span class="comms-icon vhf">
+                  <svg viewBox="0 0 24 24"><path d="M4 9h16v10H4zM8 9l8-4"/><circle cx="9" cy="14" r="2"/><path d="M14 12h3M14 16h3"/></svg>
+                </span>
+                <span><strong>Maritim VHF</strong><small>Kanal 16 · nød- og kallekanal</small></span>
+                <span class="comms-tag">156,8 MHz</span>
+              </div>
+              <div class="signal-card">
+                <span class="comms-icon nodnett">
+                  <svg viewBox="0 0 24 24"><path d="M7 10a5 5 0 0 1 10 0v2a5 5 0 0 1-10 0Z"/><path d="M9 20h6M12 17v3"/><path d="M10 10h4"/></svg>
+                </span>
+                <span><strong>Nødnett</strong><small>For nødetater og godkjente brukere</small></span>
+                <span class="comms-tag">Krever utstyr</span>
+              </div>
+            </div>
+            <p class="comms-note">Appen kan ikke måle dekning, lytte på radio eller sende via Nødnett. Test utstyret ditt på forhånd, og bruk bare godkjent utstyr og kanaler.</p>
+            <button class="outline-button" id="comms-check">Se kommunikasjonsråd</button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="sos-modal" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sos-title">
+        <button class="modal-close" id="modal-close" aria-label="Lukk">×</button>
+        <div class="modal-icon">!</div>
+        <p class="card-kicker">Nødsituasjon</p>
+        <h2 id="sos-title">Ring riktig nødnummer</h2>
+        <p class="modal-copy">Ring bare ved umiddelbar fare for liv eller helse.</p>
+        <div class="emergency-buttons">
+          <a href="tel:113"><span>113</span><b>Ambulanse</b></a>
+          <a href="tel:110"><span>110</span><b>Brann</b></a>
+          <a href="tel:112"><span>112</span><b>Politiet</b></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js?v=4"></script>
+  </body>
+</html>
