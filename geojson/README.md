@@ -1,1 +1,1 @@
-Grunnlagsfiler i geojson-format skamløst kopiert fra [Robert Hopland](https://github.com/robhop/fylker-og-kommuner)
+Grunnlagsfiler i GeoJSON-format, basert på [Robert Hopland](https://github.com/robhop/fylker-og-kommuner). Disse `.geojson`-filene kan brukes direkte i GeoJSON-kompatible GIS- og webkarttjenester. De øvrige kartfilene i prosjektet er TopoJSON; se hoved-README for bruk og konvertering.
