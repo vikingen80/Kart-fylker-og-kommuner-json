@@ -14,7 +14,9 @@ Kart av Norges fylker og kommuner etter 2024, samlet og fordelt på fylker - top
   * Akershus og Oslo sammen
 * Kart med fylker og kommuner inkludert Svalbard, også kompaktversjoner hvor Svalbard er nedskalert og flyttet for mer hensiktsmessig visning. Hjertelig takk til Nadja! OBS!: Ikke egnet for navigasjon. 
 
-Åpne [den lille Norge-appen](index.html) i nettleseren for vær, snarvei til høy- og lavvann og et søkbart kartbibliotek. Været bruker et søkt sted eller telefonens posisjon etter tillatelse, med data fra Open-Meteo; tidevannstabeller åpnes hos Kartverket.
+Åpne [Kystkompass](index.html) i nettleseren for vær, tidevann, land- og sjølenker, tilkoblingsstatus og et søkbart kartbibliotek. Du kan velge hvilke kort som vises øverst; valgene lagres lokalt i nettleseren. Været bruker et søkt sted eller telefonens posisjon etter tillatelse, med data fra Open-Meteo.
+
+Navigasjonslenkene åpner eksterne karttjenester. Kartfilene i dette prosjektet viser administrative grenser og er ikke sjøkart eller navigasjonskart. Starlink-lenken åpner den lokale statussiden når enheten er koblet til Starlink-nettverket; appen kobler ikke til eller styrer utstyret.
 
 ## Bruk kartfilene i karttjenester
 

@@ -8,18 +8,18 @@
       content="Vær, tidevann og kartfiler for Norge samlet i en liten, enkel app."
     >
     <link rel="icon" href="data:,">
-    <title>Smått om Norge</title>
+    <title>Kystkompass – vær, sjø og kart</title>
     <style>
       :root {
         color-scheme: light;
-        --ink: #173231;
-        --muted: #58716c;
-        --line: #d7e3dd;
-        --paper: #f5f8f4;
+        --ink: #1b303a;
+        --muted: #5a6e75;
+        --line: #d7e1e2;
+        --paper: #f5f7f6;
         --card: #fff;
-        --green: #176b55;
-        --green-dark: #10513f;
-        --mint: #e4f2eb;
+        --green: #276574;
+        --green-dark: #174755;
+        --mint: #e5eff0;
       }
 
       * {
@@ -39,9 +39,25 @@
       }
 
       .hero {
-        padding: 3.5rem max(1.25rem, calc((100% - 1120px) / 2)) 2.5rem;
-        background: #e7f1e9;
+        padding: 2rem max(1.25rem, calc((100% - 1120px) / 2));
+        background: linear-gradient(120deg, #e6eff0 0%, #f5f2e9 100%);
         border-bottom: 1px solid var(--line);
+      }
+
+      .hero-inner {
+        display: flex;
+        width: min(1120px, 100%);
+        min-height: 190px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        margin: 0 auto;
+      }
+
+      .sailboat {
+        width: clamp(110px, 22vw, 220px);
+        height: auto;
+        flex: 0 0 auto;
       }
 
       .eyebrow {
@@ -75,9 +91,51 @@
 
       .dashboard {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: 1rem;
         margin-bottom: 3rem;
+      }
+
+      .widget-settings {
+        margin-bottom: 1rem;
+        padding: 0.9rem 1rem;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--card);
+      }
+
+      .widget-settings summary {
+        color: var(--green-dark);
+        font-weight: 750;
+        cursor: pointer;
+      }
+
+      .settings-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1rem;
+        margin-top: 0.8rem;
+      }
+
+      .settings-options label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin: 0;
+        color: var(--ink);
+        cursor: pointer;
+      }
+
+      .settings-options input {
+        width: 1rem;
+        min-height: 1rem;
+        accent-color: var(--green);
+      }
+
+      .settings-status {
+        margin: 0.6rem 0 0;
+        color: var(--muted);
+        font-size: 0.8rem;
       }
 
       .widget {
@@ -213,6 +271,31 @@
 
       .widget .action-link {
         margin-top: 1rem;
+      }
+
+      .widget-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+      }
+
+      .network-state {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.9rem;
+        font-weight: 700;
+      }
+
+      .network-dot {
+        width: 0.65rem;
+        height: 0.65rem;
+        border-radius: 50%;
+        background: #a33b35;
+      }
+
+      .network-dot.online {
+        background: #26865d;
       }
 
       .section-heading {
@@ -392,7 +475,17 @@
 
       @media (max-width: 720px) {
         .hero {
-          padding-top: 2.5rem;
+          padding-top: 1.5rem;
+          padding-bottom: 1.5rem;
+        }
+
+        .hero-inner {
+          min-height: 140px;
+          gap: 0.75rem;
+        }
+
+        .sailboat {
+          width: clamp(76px, 22vw, 125px);
         }
 
         .toolbar {
@@ -403,16 +496,40 @@
   </head>
   <body>
     <header class="hero">
-      <p class="eyebrow">En liten oversikt · Norge</p>
-      <h1>Smått om Norge</h1>
-      <p class="intro">
-        Vær der du er, tidevann langs kysten og kartfiler – samlet på ett sted.
-      </p>
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">En liten oversikt · Norge</p>
+          <h1>Kystkompass</h1>
+          <p class="intro">
+            Vær, sjø, land og nyttige kartfiler – samlet i en rolig oversikt.
+          </p>
+        </div>
+        <svg class="sailboat" viewBox="0 0 220 150" role="img" aria-label="Stilisert seilbåt">
+          <path d="M92 16v94" fill="none" stroke="#264955" stroke-linecap="round" stroke-width="4"/>
+          <path d="M85 25 42 100h43z" fill="#d1785e"/>
+          <path d="m99 36 52 64H99z" fill="#fffdf8" stroke="#264955" stroke-width="2"/>
+          <path d="M34 105h130l-20 23H53z" fill="#264955"/>
+          <path d="M25 133c23-9 43 9 66 0s43 9 66 0 26 1 36 3" fill="none" stroke="#4c8790" stroke-linecap="round" stroke-width="4"/>
+        </svg>
+      </div>
     </header>
 
     <main>
+      <details class="widget-settings">
+        <summary>Velg hvilke kort som skal vises øverst</summary>
+        <div class="settings-options">
+          <label><input type="checkbox" value="weather" data-widget-toggle checked>Vær</label>
+          <label><input type="checkbox" value="tides" data-widget-toggle checked>Høy- og lavvann</label>
+          <label><input type="checkbox" value="land" data-widget-toggle checked>Land</label>
+          <label><input type="checkbox" value="sea" data-widget-toggle checked>Sjø</label>
+          <label><input type="checkbox" value="satellite" data-widget-toggle checked>Satellitt</label>
+          <label><input type="checkbox" value="maps" data-widget-toggle checked>Kartbibliotek</label>
+        </div>
+        <p id="settings-status" class="settings-status" role="status"></p>
+      </details>
+
       <section class="dashboard" aria-label="Nyttig informasjon">
-        <article class="widget" aria-labelledby="weather-title">
+        <article class="widget" data-widget="weather" aria-labelledby="weather-title">
           <div class="widget-heading">
             <div>
               <p class="eyebrow">Vær akkurat nå</p>
@@ -441,7 +558,7 @@
           <p class="weather-source">Værdata fra <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.</p>
         </article>
 
-        <article class="widget" aria-labelledby="tide-title">
+        <article class="widget" data-widget="tides" aria-labelledby="tide-title">
           <div class="widget-heading">
             <div>
               <p class="eyebrow">Langs kysten</p>
@@ -458,7 +575,64 @@
           </a>
         </article>
 
-        <article class="widget" aria-labelledby="map-widget-title">
+        <article class="widget" data-widget="land" aria-labelledby="land-title">
+          <div class="widget-heading">
+            <div>
+              <p class="eyebrow">Land</p>
+              <h2 id="land-title">Landkart</h2>
+            </div>
+            <span class="widget-icon" aria-hidden="true">⌖</span>
+          </div>
+          <p class="widget-copy">
+            Åpne telefonens posisjon i et oppdatert landkart. Kartfilene nedenfor
+            viser administrative grenser og er ikke navigasjonskart.
+          </p>
+          <div class="widget-links">
+            <a id="open-street-map" class="action-link" href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">
+              Åpne i OpenStreetMap
+            </a>
+            <a class="action-link" href="https://www.norgeskart.no/" target="_blank" rel="noopener noreferrer">
+              Norgeskart
+            </a>
+          </div>
+        </article>
+
+        <article class="widget" data-widget="sea" aria-labelledby="sea-title">
+          <div class="widget-heading">
+            <div>
+              <p class="eyebrow">Sjø</p>
+              <h2 id="sea-title">Sjøkart og kyst</h2>
+            </div>
+            <span class="widget-icon" aria-hidden="true">≈</span>
+          </div>
+          <p class="widget-copy">
+            Gå til Kartverkets sjøinformasjon for oppdaterte sjøkart. Ikke bruk
+            administrative kart fra dette biblioteket til navigasjon.
+          </p>
+          <a class="action-link" href="https://www.kartverket.no/til-sjos" target="_blank" rel="noopener noreferrer">
+            Kartverket – til sjøs
+          </a>
+        </article>
+
+        <article class="widget" data-widget="satellite" aria-labelledby="satellite-title">
+          <div class="widget-heading">
+            <div>
+              <p class="eyebrow">Tilkobling</p>
+              <h2 id="satellite-title">Satellitt og Starlink</h2>
+            </div>
+            <span class="widget-icon" aria-hidden="true">✦</span>
+          </div>
+          <p class="widget-copy">
+            Denne appen kan ikke styre eller diagnostisere Starlink-utstyret.
+            Koble til Starlink-nettverket for å åpne den lokale statussiden.
+          </p>
+          <p class="network-state"><span id="network-dot" class="network-dot" aria-hidden="true"></span><span id="network-status" role="status">Sjekker tilkobling …</span></p>
+          <a class="action-link" href="http://192.168.100.1/" target="_blank" rel="noopener noreferrer">
+            Åpne lokal Starlink-status
+          </a>
+        </article>
+
+        <article class="widget" data-widget="maps" aria-labelledby="map-widget-title">
           <div class="widget-heading">
             <div>
               <p class="eyebrow">Hele samlingen</p>
@@ -558,6 +732,14 @@
         weatherStatus.classList.toggle("error", isError);
       };
 
+      const setLandMapLocation = (latitude, longitude) => {
+        const mapUrl = new URL("https://www.openstreetmap.org/");
+        mapUrl.searchParams.set("mlat", latitude);
+        mapUrl.searchParams.set("mlon", longitude);
+        mapUrl.hash = `map=13/${latitude}/${longitude}`;
+        document.querySelector("#open-street-map").href = mapUrl.toString();
+      };
+
       const renderWeather = (data, place) => {
         const current = data.current;
         const daily = data.daily;
@@ -588,6 +770,7 @@
       const loadWeather = async (latitude, longitude, place) => {
         setWeatherStatus("Henter værdata …");
         weatherDetails.hidden = true;
+        setLandMapLocation(latitude, longitude);
         const params = new URLSearchParams({
           latitude,
           longitude,
@@ -760,6 +943,52 @@
 
       document.querySelector("#map-count").textContent =
         `${maps.length} kartfiler over Norge, fylker, kommuner, bydeler og grunnkretser.`;
+
+      const widgetToggles = [...document.querySelectorAll("[data-widget-toggle]")];
+      const settingsStatus = document.querySelector("#settings-status");
+      const settingsKey = "kystkompass-visible-widgets";
+
+      try {
+        const savedWidgets = JSON.parse(localStorage.getItem(settingsKey) || "null");
+        if (Array.isArray(savedWidgets)) {
+          widgetToggles.forEach((toggle) => {
+            toggle.checked = savedWidgets.includes(toggle.value);
+          });
+        }
+      } catch (error) {
+        console.warn("Kunne ikke lese oversiktsvalgene fra nettleseren.", error);
+      }
+
+      const updateWidgets = () => {
+        widgetToggles.forEach((toggle) => {
+          const widget = document.querySelector(`[data-widget="${toggle.value}"]`);
+          widget.hidden = !toggle.checked;
+        });
+        try {
+          const visibleWidgets = widgetToggles.filter((toggle) => toggle.checked).map((toggle) => toggle.value);
+          localStorage.setItem(settingsKey, JSON.stringify(visibleWidgets));
+          settingsStatus.textContent = "";
+        } catch (error) {
+          console.warn("Kunne ikke lagre oversiktsvalgene.", error);
+          settingsStatus.textContent = "Valgene gjelder bare mens denne siden er åpen.";
+        }
+      };
+
+      widgetToggles.forEach((toggle) => toggle.addEventListener("change", updateWidgets));
+      updateWidgets();
+
+      const networkStatus = document.querySelector("#network-status");
+      const networkDot = document.querySelector("#network-dot");
+      const updateNetworkStatus = () => {
+        const online = navigator.onLine;
+        networkStatus.textContent = online
+          ? "Enheten rapporterer internettilkobling."
+          : "Enheten rapporterer ingen internettilkobling.";
+        networkDot.classList.toggle("online", online);
+      };
+      window.addEventListener("online", updateNetworkStatus);
+      window.addEventListener("offline", updateNetworkStatus);
+      updateNetworkStatus();
 
       const search = document.querySelector("#search");
       const category = document.querySelector("#category");
