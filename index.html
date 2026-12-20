@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Vær, tidevann og kartfiler for Norge samlet i en liten, enkel app."
+    >
+    <link rel="icon" href="data:,">
+    <title>Kystkompass – vær, sjø og kart</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1b303a;
+        --muted: #5a6e75;
+        --line: #d7e1e2;
+        --paper: #f5f7f6;
+        --card: #fff;
+        --green: #276574;
+        --green-dark: #174755;
+        --mint: #e5eff0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .hero {
+        padding: 2rem max(1.25rem, calc((100% - 1120px) / 2));
+        background: linear-gradient(120deg, #e6eff0 0%, #f5f2e9 100%);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero-inner {
+        display: flex;
+        width: min(1120px, 100%);
+        min-height: 190px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        margin: 0 auto;
+      }
+
+      .sailboat {
+        width: clamp(110px, 22vw, 220px);
+        height: auto;
+        flex: 0 0 auto;
+      }
+
+      .eyebrow {
+        margin: 0 0 0.6rem;
+        color: var(--green-dark);
+        font-size: 0.78rem;
+        font-weight: 750;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 720px;
+        margin: 0;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        letter-spacing: -0.045em;
+        line-height: 1.08;
+      }
+
+      .intro {
+        max-width: 650px;
+        margin: 1rem 0 0;
+        color: var(--muted);
+        font-size: 1.1rem;
+      }
+
+      main {
+        width: min(1120px, calc(100% - 2.5rem));
+        margin: 2rem auto 4rem;
+      }
+
+      .dashboard {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        gap: 1rem;
+        margin-bottom: 3rem;
+      }
+
+      .widget-settings {
+        margin-bottom: 1rem;
+        padding: 0.9rem 1rem;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--card);
+      }
+
+      .widget-settings summary {
+        color: var(--green-dark);
+        font-weight: 750;
+        cursor: pointer;
+      }
+
+      .settings-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1rem;
+        margin-top: 0.8rem;
+      }
+
+      .settings-options label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin: 0;
+        color: var(--ink);
+        cursor: pointer;
+      }
+
+      .settings-options input {
+        width: 1rem;
+        min-height: 1rem;
+        accent-color: var(--green);
+      }
+
+      .settings-status {
+        margin: 0.6rem 0 0;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+
+      .widget {
+        padding: 1.25rem;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--card);
+        box-shadow: 0 5px 20px rgb(23 50 49 / 5%);
+      }
+
+      .widget h2 {
+        margin: 0;
+        font-size: 1.15rem;
+      }
+
+      .widget-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .widget-icon {
+        display: grid;
+        width: 2.5rem;
+        height: 2.5rem;
+        flex: 0 0 auto;
+        place-items: center;
+        border-radius: 10px;
+        background: var(--mint);
+        font-size: 1.2rem;
+      }
+
+      .weather-form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.6rem;
+      }
+
+      .weather-form .field {
+        grid-column: 1 / -1;
+      }
+
+      .weather-form input {
+        min-height: 42px;
+      }
+
+      button,
+      .action-link {
+        display: inline-flex;
+        min-height: 42px;
+        align-items: center;
+        justify-content: center;
+        padding: 0.55rem 0.8rem;
+        border: 0;
+        border-radius: 8px;
+        background: var(--green);
+        color: white;
+        font: inherit;
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      button:hover,
+      .action-link:hover {
+        background: var(--green-dark);
+      }
+
+      button.secondary {
+        border: 1px solid var(--line);
+        background: white;
+        color: var(--ink);
+      }
+
+      button.secondary:hover {
+        background: var(--paper);
+      }
+
+      .weather-status,
+      .widget-copy {
+        margin: 0.85rem 0 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .weather-status:empty {
+        display: none;
+      }
+
+      .weather-status.error {
+        color: #a22d2d;
+      }
+
+      .weather-details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem;
+        margin-top: 1rem;
+      }
+
+      .weather-detail {
+        padding: 0.7rem;
+        border-radius: 8px;
+        background: var(--paper);
+      }
+
+      .weather-detail span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.76rem;
+      }
+
+      .weather-detail strong {
+        display: block;
+        margin-top: 0.15rem;
+        font-size: 1.05rem;
+      }
+
+      .weather-source {
+        margin: 0.8rem 0 0;
+        color: var(--muted);
+        font-size: 0.75rem;
+      }
+
+      .weather-source a,
+      .widget-copy a {
+        color: var(--green-dark);
+        font-weight: 650;
+      }
+
+      .widget .action-link {
+        margin-top: 1rem;
+      }
+
+      .widget-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+      }
+
+      .network-state {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.9rem;
+        font-weight: 700;
+      }
+
+      .network-dot {
+        width: 0.65rem;
+        height: 0.65rem;
+        border-radius: 50%;
+        background: #a33b35;
+      }
+
+      .network-dot.online {
+        background: #26865d;
+      }
+
+      .section-heading {
+        margin: 0 0 1rem;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        letter-spacing: -0.025em;
+      }
+
+      .toolbar {
+        display: grid;
+        grid-template-columns: minmax(220px, 1fr) repeat(2, minmax(150px, 210px));
+        gap: 0.75rem;
+        padding: 1rem;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: 0 5px 20px rgb(23 50 49 / 5%);
+      }
+
+      label {
+        display: block;
+        margin-bottom: 0.35rem;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      input,
+      select {
+        width: 100%;
+        min-height: 46px;
+        padding: 0.65rem 0.8rem;
+        border: 1px solid #bdcec5;
+        border-radius: 8px;
+        background: white;
+        color: var(--ink);
+        font: inherit;
+      }
+
+      input:focus,
+      select:focus,
+      a:focus-visible {
+        outline: 3px solid #83c9ad;
+        outline-offset: 2px;
+      }
+
+      .results-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin: 1.25rem 0 0.8rem;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .results-bar p {
+        margin: 0;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+        gap: 0.85rem;
+      }
+
+      .card {
+        display: flex;
+        min-height: 190px;
+        flex-direction: column;
+        padding: 1rem;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .category {
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .format {
+        padding: 0.2rem 0.5rem;
+        border-radius: 999px;
+        background: var(--mint);
+        color: var(--green-dark);
+        font-size: 0.72rem;
+        font-weight: 750;
+        white-space: nowrap;
+      }
+
+      .format.topojson {
+        background: #eef0fb;
+        color: #424a86;
+      }
+
+      .card h2 {
+        overflow-wrap: anywhere;
+        margin: 0.85rem 0 0.4rem;
+        font-size: 1.02rem;
+        line-height: 1.35;
+      }
+
+      .use {
+        margin: 0 0 1rem;
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      .download {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        margin-top: auto;
+        padding: 0.55rem 0.8rem;
+        border-radius: 8px;
+        background: var(--green);
+        color: white;
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .download:hover {
+        background: var(--green-dark);
+      }
+
+      .empty {
+        grid-column: 1 / -1;
+        padding: 2.5rem 1rem;
+        border: 1px dashed #aec3b8;
+        border-radius: 12px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .help {
+        margin-top: 2rem;
+        padding: 1.25rem;
+        border-left: 4px solid var(--green);
+        border-radius: 0 10px 10px 0;
+        background: #eaf2ed;
+      }
+
+      .help h2 {
+        margin: 0 0 0.35rem;
+        font-size: 1rem;
+      }
+
+      .help p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      footer {
+        padding: 1.5rem 1.25rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.84rem;
+        text-align: center;
+      }
+
+      footer a {
+        color: var(--green-dark);
+        font-weight: 650;
+      }
+
+      @media (max-width: 720px) {
+        .hero {
+          padding-top: 1.5rem;
+          padding-bottom: 1.5rem;
+        }
+
+        .hero-inner {
+          min-height: 140px;
+          gap: 0.75rem;
+        }
+
+        .sailboat {
+          width: clamp(76px, 22vw, 125px);
+        }
+
+        .toolbar {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">En liten oversikt · Norge</p>
+          <h1>Kystkompass</h1>
+          <p class="intro">
+            Vær, sjø, land og nyttige kartfiler – samlet i en rolig oversikt.
+          </p>
+        </div>
+        <svg class="sailboat" viewBox="0 0 220 150" role="img" aria-label="Stilisert seilbåt">
+          <path d="M92 16v94" fill="none" stroke="#264955" stroke-linecap="round" stroke-width="4"/>
+          <path d="M85 25 42 100h43z" fill="#d1785e"/>
+          <path d="m99 36 52 64H99z" fill="#fffdf8" stroke="#264955" stroke-width="2"/>
+          <path d="M34 105h130l-20 23H53z" fill="#264955"/>
+          <path d="M25 133c23-9 43 9 66 0s43 9 66 0 26 1 36 3" fill="none" stroke="#4c8790" stroke-linecap="round" stroke-width="4"/>
+        </svg>
+      </div>
+    </header>
+
+    <main>
+      <details class="widget-settings">
+        <summary>Velg hvilke kort som skal vises øverst</summary>
+        <div class="settings-options">
+          <label><input type="checkbox" value="weather" data-widget-toggle checked>Vær</label>
+          <label><input type="checkbox" value="tides" data-widget-toggle checked>Høy- og lavvann</label>
+          <label><input type="checkbox" value="land" data-widget-toggle checked>Land</label>
+          <label><input type="checkbox" value="sea" data-widget-toggle checked>Sjø</label>
+          <label><input type="checkbox" value="satellite" data-widget-toggle checked>Satellitt</label>
+          <label><input type="checkbox" value="maps" data-widget-toggle checked>Kartbibliotek</label>
+        </div>
+        <p id="settings-status" class="settings-status" role="status"></p>
+      </details>
+
+      <section class="dashboard" aria-label="Nyttig informasjon">
+        <article class="widget" data-widget="weather" aria-labelledby="weather-title">
+          <div class="widget-heading">
+            <div>
+              <p class="eyebrow">Vær akkurat nå</p>
+              <h2 id="weather-title">Været</h2>
+            </div>
+            <span class="widget-icon" aria-hidden="true">☀</span>
+          </div>
+          <form id="weather-form" class="weather-form">
+            <div class="field">
+              <label for="weather-place">Søk etter sted</label>
+              <input id="weather-place" type="search" value="Oslo" placeholder="Skriv for eksempel Bergen" required>
+            </div>
+            <button type="submit">Vis vær</button>
+            <button id="use-location" class="secondary" type="button">Bruk posisjonen min</button>
+          </form>
+          <p class="widget-copy">Med tillatelse sendes telefonens posisjon til Open-Meteo for å hente lokalt vær.</p>
+          <p id="weather-status" class="weather-status" role="status" aria-live="polite"></p>
+          <div id="weather-details" class="weather-details" hidden>
+            <div class="weather-detail"><span>Nå</span><strong id="weather-current">–</strong></div>
+            <div class="weather-detail"><span>Vær</span><strong id="weather-summary">–</strong></div>
+            <div class="weather-detail"><span>Dagens høyeste</span><strong id="weather-high">–</strong></div>
+            <div class="weather-detail"><span>Dagens laveste</span><strong id="weather-low">–</strong></div>
+            <div class="weather-detail"><span>Vind</span><strong id="weather-wind">–</strong></div>
+            <div class="weather-detail"><span>Nedbør nå</span><strong id="weather-rain">–</strong></div>
+          </div>
+          <p class="weather-source">Værdata fra <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.</p>
+        </article>
+
+        <article class="widget" data-widget="tides" aria-labelledby="tide-title">
+          <div class="widget-heading">
+            <div>
+              <p class="eyebrow">Langs kysten</p>
+              <h2 id="tide-title">Høy- og lavvann</h2>
+            </div>
+            <span class="widget-icon" aria-hidden="true">≈</span>
+          </div>
+          <p class="widget-copy">
+            Finn tidspunkt og vannstand fra nærmeste målestasjon. Kartverket viser
+            tidevannstabeller og målte vannstander for norske havner.
+          </p>
+          <a class="action-link" href="https://www.kartverket.no/til-sjos/se-havniva" target="_blank" rel="noopener noreferrer">
+            Åpne Se havnivå hos Kartverket
+          </a>
+        </article>
+
+        <article class="widget" data-widget="land" aria-labelledby="land-title">
+          <div class="widget-heading">
+            <div>
+              <p class="eyebrow">Land</p>
+              <h2 id="land-title">Landkart</h2>
+            </div>
+            <span class="widget-icon" aria-hidden="true">⌖</span>
+          </div>
+          <p class="widget-copy">
+            Åpne telefonens posisjon i et oppdatert landkart. Kartfilene nedenfor
+            viser administrative grenser og er ikke navigasjonskart.
+          </p>
+          <div class="widget-links">
+            <a id="open-street-map" class="action-link" href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">
+              Åpne i OpenStreetMap
+            </a>
+            <a class="action-link" href="https://www.norgeskart.no/" target="_blank" rel="noopener noreferrer">
+              Norgeskart
+            </a>
+          </div>
+        </article>
+
+        <article class="widget" data-widget="sea" aria-labelledby="sea-title">
+          <div class="widget-heading">
+            <div>
+              <p class="eyebrow">Sjø</p>
+              <h2 id="sea-title">Sjøkart og kyst</h2>
+            </div>
+            <span class="widget-icon" aria-hidden="true">≈</span>
+          </div>
+          <p class="widget-copy">
+            Gå til Kartverkets sjøinformasjon for oppdaterte sjøkart. Ikke bruk
+            administrative kart fra dette biblioteket til navigasjon.
+          </p>
+          <a class="action-link" href="https://www.kartverket.no/til-sjos" target="_blank" rel="noopener noreferrer">
+            Kartverket – til sjøs
+          </a>
+        </article>
+
+        <article class="widget" data-widget="satellite" aria-labelledby="satellite-title">
+          <div class="widget-heading">
+            <div>
+              <p class="eyebrow">Tilkobling</p>
+              <h2 id="satellite-title">Satellitt og Starlink</h2>
+            </div>
+            <span class="widget-icon" aria-hidden="true">✦</span>
+          </div>
+          <p class="widget-copy">
+            Denne appen kan ikke styre eller diagnostisere Starlink-utstyret.
+            Koble til Starlink-nettverket for å åpne den lokale statussiden.
+          </p>
+          <p class="network-state"><span id="network-dot" class="network-dot" aria-hidden="true"></span><span id="network-status" role="status">Sjekker tilkobling …</span></p>
+          <a class="action-link" href="http://192.168.100.1/" target="_blank" rel="noopener noreferrer">
+            Åpne lokal Starlink-status
+          </a>
+        </article>
+
+        <article class="widget" data-widget="maps" aria-labelledby="map-widget-title">
+          <div class="widget-heading">
+            <div>
+              <p class="eyebrow">Hele samlingen</p>
+              <h2 id="map-widget-title">Kartbibliotek</h2>
+            </div>
+            <span class="widget-icon" aria-hidden="true">⌖</span>
+          </div>
+          <p id="map-count" class="widget-copy">Kart over Norge, fylker, kommuner, bydeler og grunnkretser.</p>
+          <a class="action-link" href="#kartbibliotek">Finn og last ned kart</a>
+        </article>
+      </section>
+
+      <section id="kartbibliotek" aria-labelledby="maps-title">
+        <h2 id="maps-title" class="section-heading">Kartfiler</h2>
+        <section class="toolbar" aria-label="Søk og filtrer kart">
+          <div>
+            <label for="search">Søk etter kart</label>
+            <input id="search" type="search" placeholder="For eksempel Oslo eller fylker">
+          </div>
+          <div>
+            <label for="category">Karttype</label>
+            <select id="category">
+              <option value="">Alle karttyper</option>
+            </select>
+          </div>
+          <div>
+            <label for="format">Filformat</label>
+            <select id="format">
+              <option value="">Alle formater</option>
+              <option value="GeoJSON">GeoJSON</option>
+              <option value="TopoJSON">TopoJSON</option>
+            </select>
+          </div>
+        </section>
+
+        <div class="results-bar">
+          <p id="result-count" aria-live="polite"></p>
+          <p>Velg «Last ned kart» for å hente filen.</p>
+        </div>
+        <section id="map-list" class="grid" aria-label="Kartfiler"></section>
+
+        <aside class="help">
+          <h2>Hvilket format skal jeg velge?</h2>
+          <p>
+            GeoJSON fungerer direkte i de fleste GIS- og webkarttjenester.
+            TopoJSON-filene er laget for Power BI Shape Map. Øvrige TopoJSON-filer
+            kan konverteres til GeoJSON med Mapshaper. Kart med Svalbard flyttet
+            eller nedskalert er kun for visning, ikke navigasjon.
+          </p>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      Kartdata samlet i
+      <a href="https://github.com/vikingen80/Kart-fylker-og-kommuner-json">Kart-fylker-og-kommuner-json</a>
+    </footer>
+
+    <script>
+      const weatherStatus = document.querySelector("#weather-status");
+      const weatherDetails = document.querySelector("#weather-details");
+      const weatherPlace = document.querySelector("#weather-place");
+
+      const weatherDescriptions = {
+        0: "Klart",
+        1: "Stort sett klart",
+        2: "Delvis skyet",
+        3: "Overskyet",
+        45: "Tåke",
+        48: "Rimtåke",
+        51: "Lett yr",
+        53: "Yr",
+        55: "Kraftig yr",
+        56: "Underkjølt yr",
+        57: "Kraftig underkjølt yr",
+        61: "Lett regn",
+        63: "Regn",
+        65: "Kraftig regn",
+        66: "Underkjølt regn",
+        67: "Kraftig underkjølt regn",
+        71: "Lett snø",
+        73: "Snø",
+        75: "Kraftig snø",
+        77: "Snøkorn",
+        80: "Lette regnbyger",
+        81: "Regnbyger",
+        82: "Kraftige regnbyger",
+        85: "Lette snøbyger",
+        86: "Kraftige snøbyger",
+        95: "Tordenvær",
+        96: "Tordenvær med hagl",
+        99: "Kraftig tordenvær med hagl",
+      };
+
+      const setWeatherStatus = (message, isError = false) => {
+        weatherStatus.textContent = message;
+        weatherStatus.classList.toggle("error", isError);
+      };
+
+      const setLandMapLocation = (latitude, longitude) => {
+        const mapUrl = new URL("https://www.openstreetmap.org/");
+        mapUrl.searchParams.set("mlat", latitude);
+        mapUrl.searchParams.set("mlon", longitude);
+        mapUrl.hash = `map=13/${latitude}/${longitude}`;
+        document.querySelector("#open-street-map").href = mapUrl.toString();
+      };
+
+      const renderWeather = (data, place) => {
+        const current = data.current;
+        const daily = data.daily;
+        const values = [
+          current?.temperature_2m,
+          current?.precipitation,
+          current?.weather_code,
+          current?.wind_speed_10m,
+          daily?.temperature_2m_max?.[0],
+          daily?.temperature_2m_min?.[0],
+        ];
+        if (values.some((value) => !Number.isFinite(value))) {
+          throw new Error("Værvarslet mangler temperaturdata.");
+        }
+
+        document.querySelector("#weather-current").textContent = `${Math.round(current.temperature_2m)} °C`;
+        document.querySelector("#weather-summary").textContent =
+          weatherDescriptions[current.weather_code] || "Værmelding";
+        document.querySelector("#weather-high").textContent = `${Math.round(daily.temperature_2m_max[0])} °C`;
+        document.querySelector("#weather-low").textContent = `${Math.round(daily.temperature_2m_min[0])} °C`;
+        document.querySelector("#weather-wind").textContent = `${Math.round(current.wind_speed_10m)} km/t`;
+        document.querySelector("#weather-rain").textContent = `${current.precipitation} mm`;
+        weatherDetails.hidden = false;
+        const observedAt = current.time?.split("T")[1] || "";
+        setWeatherStatus(`${place}${observedAt ? ` · oppdatert kl. ${observedAt}` : ""}`);
+      };
+
+      const loadWeather = async (latitude, longitude, place) => {
+        setWeatherStatus("Henter værdata …");
+        weatherDetails.hidden = true;
+        setLandMapLocation(latitude, longitude);
+        const params = new URLSearchParams({
+          latitude,
+          longitude,
+          current: "temperature_2m,precipitation,weather_code,wind_speed_10m",
+          daily: "temperature_2m_max,temperature_2m_min",
+          forecast_days: "1",
+          timezone: "auto",
+        });
+
+        try {
+          const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
+          if (!response.ok) throw new Error(`Værtjenesten svarte med ${response.status}.`);
+          renderWeather(await response.json(), place);
+        } catch (error) {
+          console.error("Kunne ikke hente værdata fra Open-Meteo.", error);
+          setWeatherStatus("Værdata kunne ikke lastes. Sjekk internettforbindelsen og prøv igjen.", true);
+        }
+      };
+
+      document.querySelector("#weather-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const place = weatherPlace.value.trim();
+        if (!place) {
+          setWeatherStatus("Skriv inn et stedsnavn.", true);
+          return;
+        }
+
+        setWeatherStatus("Søker etter stedet …");
+        weatherDetails.hidden = true;
+        try {
+          const params = new URLSearchParams({
+            name: place,
+            count: "1",
+            language: "no",
+            format: "json",
+          });
+          const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?${params}`);
+          if (!response.ok) throw new Error(`Stedsøket svarte med ${response.status}.`);
+          const result = await response.json();
+          const location = result.results?.[0];
+          if (!location) {
+            setWeatherStatus("Fant ikke stedet. Prøv et annet stedsnavn.", true);
+            return;
+          }
+          const label = [location.name, location.admin1].filter(Boolean).join(", ");
+          await loadWeather(location.latitude, location.longitude, label);
+        } catch (error) {
+          console.error("Kunne ikke søke etter stedet.", error);
+          setWeatherStatus("Stedet kunne ikke søkes opp. Sjekk internettforbindelsen og prøv igjen.", true);
+        }
+      });
+
+      document.querySelector("#use-location").addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          setWeatherStatus("Nettleseren støtter ikke posisjonstjenester.", true);
+          return;
+        }
+        setWeatherStatus("Henter posisjonen din …");
+        navigator.geolocation.getCurrentPosition(
+          ({ coords }) => {
+            const label = `Din posisjon (${coords.latitude.toFixed(3)}, ${coords.longitude.toFixed(3)})`;
+            loadWeather(coords.latitude, coords.longitude, label);
+          },
+          (error) => {
+            console.error("Kunne ikke hente posisjonen.", error);
+            setWeatherStatus("Posisjonen er ikke tilgjengelig. Tillat posisjonstilgang eller søk etter et sted.", true);
+          },
+          { timeout: 10000, maximumAge: 300000 },
+        );
+      });
+
+      const paths = [
+        "Bydeler_Bergen-S.json",
+        "Bydeler_Bergen.json",
+        "Bydeler_Fredrikstad-S.json",
+        "Bydeler_Fredrikstad.json",
+        "Bydeler_Oslo_m_marka-S.json",
+        "Bydeler_Oslo_m_marka.json",
+        "Bydeler_Oslo_u_marka-S.json",
+        "Bydeler_Oslo_u_marka.json",
+        "Bydeler_Stavanger-S.json",
+        "Bydeler_Stavanger.json",
+        "Bydeler_Trondheim-S.json",
+        "Bydeler_Trondheim.json",
+        "Fylker-Norge-L.json",
+        "Fylker-Norge-M.json",
+        "Fylker-Norge-S.json",
+        "Fylker-Norge_m_Svalbard.json",
+        "Fylker-Norge_m_Svalbard_kompakt.json",
+        "Fylker_ABØ-S.json",
+        "Fylker_ABØ_Oslo-S.json",
+        "Fylker_Agder-S.json",
+        "Fylker_Buskerud-S.json",
+        "Fylker_Finnmark-S.json",
+        "Fylker_Innlandet-S.json",
+        "Fylker_MøreogRomsdal-S.json",
+        "Fylker_Nordland-S.json",
+        "Fylker_Oslo-S.json",
+        "Fylker_Rogaland-S.json",
+        "Fylker_Telemark-S.json",
+        "Fylker_Troms-S.json",
+        "Fylker_Trøndelag-S.json",
+        "Fylker_Vestfold-S.json",
+        "Fylker_Vestland-S.json",
+        "Grunnkretser Akershus.json",
+        "Grunnkretser_Buskerud.json",
+        "Grunnkretser_Oslo.json",
+        "Grunnkretser_Østfold.json",
+        "Kommuner-Norge-L.json",
+        "Kommuner-Norge-M.json",
+        "Kommuner-Norge-S.json",
+        "Kommuner-Norge_m_Svalbard_kompakt.json",
+        "Kommuner_ABØ-S.json",
+        "Kommuner_ABØ_Oslo-S.json",
+        "Kommuner_Akershus-S.json",
+        "Kommuner_Akershus_Oslo-S.json",
+        "Kommuner_Agder-S.json",
+        "Kommuner_Buskerud-S.json",
+        "Kommuner_Finnmark-S.json",
+        "Kommuner_Innlandet-S.json",
+        "Kommuner_MøreogRomsdal-S.json",
+        "Kommuner_Nordland-S.json",
+        "Kommuner_Rogaland-S.json",
+        "Kommuner_Telemark-S.json",
+        "Kommuner_Troms-S.json",
+        "Kommuner_Trøndelag-S.json",
+        "Kommuner_Vestfold-S.json",
+        "Kommuner_Vestland-S.json",
+        "Kommuner_Østfold-S.json",
+        "Norge-L.json",
+        "Norge-M.json",
+        "Norge-S.json",
+        "VikenOslo_Hav_forenklet.json",
+        "geojson/Fylker-L.geojson",
+        "geojson/Fylker-M.geojson",
+        "geojson/Fylker-S.geojson",
+        "geojson/Kommuner-L.geojson",
+        "geojson/Kommuner-M.geojson",
+        "geojson/Kommuner-S.geojson",
+        "geojson/Norge-L.geojson",
+        "geojson/Norge-M.geojson",
+        "geojson/Norge-S.geojson",
+        "geojson/NorgeSvalbard_fylker.geojson",
+        "geojson/NorgeSvalbard_kommuner.geojson"
+      ];
+
+      const normalize = (value) =>
+        value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+      const categoryFor = (file) => {
+        const name = file.split("/").pop();
+        if (name.startsWith("Fylker")) return "Fylker";
+        if (name.startsWith("Kommuner")) return "Kommuner";
+        if (name.startsWith("Bydeler")) return "Bydeler";
+        if (name.startsWith("Grunnkretser")) return "Grunnkretser";
+        if (name.startsWith("Norge")) return "Norge";
+        return "Spesialkart";
+      };
+
+      const maps = paths.map((path) => {
+        const name = path.split("/").pop();
+        const geoJson = path.endsWith(".geojson") || name === "Grunnkretser_Østfold.json";
+        return {
+          path,
+          name,
+          category: categoryFor(path),
+          format: geoJson ? "GeoJSON" : "TopoJSON",
+        };
+      });
+
+      document.querySelector("#map-count").textContent =
+        `${maps.length} kartfiler over Norge, fylker, kommuner, bydeler og grunnkretser.`;
+
+      const widgetToggles = [...document.querySelectorAll("[data-widget-toggle]")];
+      const settingsStatus = document.querySelector("#settings-status");
+      const settingsKey = "kystkompass-visible-widgets";
+
+      try {
+        const savedWidgets = JSON.parse(localStorage.getItem(settingsKey) || "null");
+        if (Array.isArray(savedWidgets)) {
+          widgetToggles.forEach((toggle) => {
+            toggle.checked = savedWidgets.includes(toggle.value);
+          });
+        }
+      } catch (error) {
+        console.warn("Kunne ikke lese oversiktsvalgene fra nettleseren.", error);
+      }
+
+      const updateWidgets = () => {
+        widgetToggles.forEach((toggle) => {
+          const widget = document.querySelector(`[data-widget="${toggle.value}"]`);
+          widget.hidden = !toggle.checked;
+        });
+        try {
+          const visibleWidgets = widgetToggles.filter((toggle) => toggle.checked).map((toggle) => toggle.value);
+          localStorage.setItem(settingsKey, JSON.stringify(visibleWidgets));
+          settingsStatus.textContent = "";
+        } catch (error) {
+          console.warn("Kunne ikke lagre oversiktsvalgene.", error);
+          settingsStatus.textContent = "Valgene gjelder bare mens denne siden er åpen.";
+        }
+      };
+
+      widgetToggles.forEach((toggle) => toggle.addEventListener("change", updateWidgets));
+      updateWidgets();
+
+      const networkStatus = document.querySelector("#network-status");
+      const networkDot = document.querySelector("#network-dot");
+      const updateNetworkStatus = () => {
+        const online = navigator.onLine;
+        networkStatus.textContent = online
+          ? "Enheten rapporterer internettilkobling."
+          : "Enheten rapporterer ingen internettilkobling.";
+        networkDot.classList.toggle("online", online);
+      };
+      window.addEventListener("online", updateNetworkStatus);
+      window.addEventListener("offline", updateNetworkStatus);
+      updateNetworkStatus();
+
+      const search = document.querySelector("#search");
+      const category = document.querySelector("#category");
+      const format = document.querySelector("#format");
+      const list = document.querySelector("#map-list");
+      const resultCount = document.querySelector("#result-count");
+
+      [...new Set(maps.map((map) => map.category))]
+        .sort((a, b) => a.localeCompare(b, "no"))
+        .forEach((value) => {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = value;
+          category.append(option);
+        });
+
+      const render = () => {
+        const query = normalize(search.value.trim());
+        const filtered = maps
+          .filter((map) => !category.value || map.category === category.value)
+          .filter((map) => !format.value || map.format === format.value)
+          .filter((map) => !query || normalize(`${map.name} ${map.category}`).includes(query))
+          .sort((a, b) => a.name.localeCompare(b.name, "no"));
+
+        resultCount.textContent = `${filtered.length} av ${maps.length} kart`;
+        list.replaceChildren();
+
+        if (!filtered.length) {
+          const empty = document.createElement("p");
+          empty.className = "empty";
+          empty.textContent = "Ingen kart passer til søket. Prøv et annet navn eller fjern filtrene.";
+          list.append(empty);
+          return;
+        }
+
+        filtered.forEach((map) => {
+          const card = document.createElement("article");
+          card.className = "card";
+
+          const top = document.createElement("div");
+          top.className = "card-top";
+          const type = document.createElement("span");
+          type.className = "category";
+          type.textContent = map.category;
+          const badge = document.createElement("span");
+          badge.className = `format ${map.format === "TopoJSON" ? "topojson" : ""}`;
+          badge.textContent = map.format;
+          top.append(type, badge);
+
+          const title = document.createElement("h2");
+          title.textContent = map.name;
+          const use = document.createElement("p");
+          use.className = "use";
+          use.textContent = map.format === "GeoJSON"
+            ? "Klar for GIS- og webkarttjenester"
+            : "TopoJSON · laget for Power BI Shape Map";
+
+          const link = document.createElement("a");
+          link.className = "download";
+          link.href = map.path.split("/").map(encodeURIComponent).join("/");
+          link.download = map.name;
+          link.textContent = "Last ned kart";
+
+          card.append(top, title, use, link);
+          list.append(card);
+        });
+      };
+
+      search.addEventListener("input", render);
+      category.addEventListener("change", render);
+      format.addEventListener("change", render);
+      render();
+      loadWeather(59.9139, 10.7522, "Oslo");
+    </script>
+  </body>
+</html>
